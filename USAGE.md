@@ -34,7 +34,7 @@ Detailed usage for `linux-cleanup.sh`.
 - Snap cleanup: remove disabled revisions only
 - User cache: delete contents of `~/.cache` for the current user
 - Thumbnails: delete contents of `~/.cache/thumbnails`
-- Trash: empty `~/.local/share/Trash/files`
+- Trash: empty `~/.local/share/Trash/files` (**permanent delete of items in trash**)
 - Pip cache: delete contents of `~/.cache/pip`
 - npm cache: run `npm cache clean --force` when npm is available
 - Size breakdown: `du -h --max-depth=1 /var /usr /home`
