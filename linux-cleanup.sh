@@ -11,12 +11,20 @@ source "${SCRIPT_DIR}/src/steps/apt.sh"
 source "${SCRIPT_DIR}/src/steps/journal.sh"
 source "${SCRIPT_DIR}/src/steps/snap.sh"
 source "${SCRIPT_DIR}/src/steps/user_cache.sh"
+source "${SCRIPT_DIR}/src/steps/thumbnails.sh"
+source "${SCRIPT_DIR}/src/steps/trash.sh"
+source "${SCRIPT_DIR}/src/steps/pip_cache.sh"
+source "${SCRIPT_DIR}/src/steps/npm_cache.sh"
 
 DRY_RUN=0
 RUN_ALL=0
 JOURNAL_TARGET="200M"
 SKIP_SNAP=0
 SKIP_CACHE=0
+SKIP_THUMBNAILS=0
+SKIP_TRASH=0
+SKIP_PIP_CACHE=0
+SKIP_NPM_CACHE=0
 
 main() {
   log "${BOLD}Linux Cleanup Wizard${RESET}"
@@ -40,6 +48,18 @@ main() {
   echo
 
   step_clean_user_cache
+  echo
+
+  step_clean_thumbnails
+  echo
+
+  step_clean_trash
+  echo
+
+  step_clean_pip_cache
+  echo
+
+  step_clean_npm_cache
   echo
 
   show_disk_usage "/"

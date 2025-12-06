@@ -10,6 +10,9 @@ Lightweight, modular Bash helper to reclaim disk space on Debian/Ubuntu systems.
 - Systemd journal trim with configurable target size
 - Disabled Snap revision removal
 - User cache wipe for the current user
+- Thumbnail cache cleanup
+- User trash emptying
+- Optional pip and npm cache cleanup
 - Quick size breakdown for /var, /usr, and /home
 - Interactive confirmations; `--all` to auto-confirm, `--dry-run` to only print commands
 
@@ -44,6 +47,10 @@ See `USAGE.md` for detailed flags and flows, `CONTRIBUTING.md` for how to help, 
 - Journal: `journalctl --vacuum-size=<target>`
 - Snap: remove disabled revisions only
 - User cache: delete contents of `~/.cache` for the current user
+- Thumbnails: delete contents of `~/.cache/thumbnails`
+- Trash: empty `~/.local/share/Trash/files`
+- Pip cache: delete contents of `~/.cache/pip`
+- npm cache: run `npm cache clean --force` when npm is available
 - Breakdown: `du -h --max-depth=1 /var /usr /home`
 
 ## Project layout
@@ -51,7 +58,7 @@ See `USAGE.md` for detailed flags and flows, `CONTRIBUTING.md` for how to help, 
 - `src/style.sh` — colors and log helpers
 - `src/helpers.sh` — command execution, confirmation, sudo guard
 - `src/options.sh` — CLI options and usage text
-- `src/steps/` — individual cleanup steps (apt, journal, snap, user cache, disk usage)
+- `src/steps/` — individual cleanup steps (apt, journal, snap, user cache, thumbnails, trash, pip cache, npm cache, disk usage)
 
 ## Notes
 - The script skips features that are unavailable on the host (for example, no snap binary means Snap cleanup is skipped).

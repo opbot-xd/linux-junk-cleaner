@@ -13,6 +13,7 @@ Detailed usage for `linux-cleanup.sh`.
 - Dry-run (print commands only): `./linux-cleanup.sh --dry-run`
 - Tune journal size and skip snap: `./linux-cleanup.sh --journal-size 100M --no-snap`
 - Skip user cache: `./linux-cleanup.sh --no-cache`
+- Skip user junk (trash + thumbnails): `./linux-cleanup.sh --no-trash --no-thumbnails`
 
 ## Options
 - `--all` — run all cleanup steps non-interactively
@@ -20,6 +21,10 @@ Detailed usage for `linux-cleanup.sh`.
 - `--journal-size <N>` — target size for systemd journal (default `200M`, e.g., `100M`, `1G`)
 - `--no-snap` — skip Snap cleanup
 - `--no-cache` — skip `~/.cache` cleanup
+- `--no-thumbnails` — skip thumbnail cache cleanup
+- `--no-trash` — skip user trash cleanup
+- `--no-pip-cache` — skip pip cache cleanup
+- `--no-npm-cache` — skip npm cache cleanup
 - `-h | --help` — show help text
 
 ## What each step does
@@ -28,6 +33,10 @@ Detailed usage for `linux-cleanup.sh`.
 - Journal trim: `journalctl --vacuum-size=<target>` if available
 - Snap cleanup: remove disabled revisions only
 - User cache: delete contents of `~/.cache` for the current user
+- Thumbnails: delete contents of `~/.cache/thumbnails`
+- Trash: empty `~/.local/share/Trash/files`
+- Pip cache: delete contents of `~/.cache/pip`
+- npm cache: run `npm cache clean --force` when npm is available
 - Size breakdown: `du -h --max-depth=1 /var /usr /home`
 
 ## Safety tips
