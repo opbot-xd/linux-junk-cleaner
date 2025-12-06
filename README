@@ -2,7 +2,7 @@
 
 Lightweight, modular Bash helper to reclaim disk space on Debian/Ubuntu systems.
 
-> Disclaimer: This script is provided as-is. Read it, understand it, and use at your own risk.
+> Friendly heads-up: This script makes system changes. Review steps, keep backups, and prefer `--dry-run` before you trust it on important machines.
 
 ## Features
 - Disk usage snapshot before and after cleanup
@@ -27,6 +27,8 @@ cd linux-junk-cleaner
 chmod +x linux-cleanup.sh
 ./linux-cleanup.sh --help
 ```
+
+See `USAGE.md` for detailed flags and flows, `CONTRIBUTING.md` for how to help, and `warning.md` for risk notes.
 
 ## Usage examples
 ```bash
@@ -56,3 +58,4 @@ chmod +x linux-cleanup.sh
 - Privileged steps rely on sudo when not run as root; aborts early if sudo is unavailable.
 - `--all` runs everything non-interactively. `--dry-run` prints commands without touching the system.
 - Want another step? Add a new file under `src/steps/` and source it from `linux-cleanup.sh`.
+- Licensed under MIT (see `LICENSE`).
