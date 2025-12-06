@@ -1,51 +1,58 @@
-# linux-cleanup.sh 🧹
+# Linux Junk Cleaner
 
-Opinionated, human-friendly disk cleanup script for Debian/Ubuntu-like systems.
+Lightweight, modular Bash helper to reclaim disk space on Debian/Ubuntu systems.
 
-It wraps a handful of common housekeeping commands into one colorful, interactive script so you can **reclaim disk space** without copy-pasting long incantations every time.
+> Disclaimer: This script is provided as-is. Read it, understand it, and use at your own risk.
 
-> ⚠️ **Disclaimer**  
-> This script is provided **as-is**. Read it, understand it, and use at your own risk.
-
----
-
-## What it does
-
-By default, `linux-cleanup.sh` can:
-
-1. **Show disk usage for `/`** (before & after).
-2. **Clean APT stuff**
-   - `apt clean` – clear downloaded `.deb` package cache.
-   - `apt autoremove --purge` – remove unused packages and their configs.
-3. **Trim systemd journal logs**
-   - `journalctl --vacuum-size=200M` (configurable).
-4. **Remove old Snap revisions**
-   - Only **disabled** revisions, leaving current ones alone.
-5. **Clean your user cache**
-   - Deletes contents of `~/.cache` (for the current user).
-6. **Show quick breakdown of heavy dirs**
-   - `du -h --max-depth=1 /var /usr /home`
-
-All potentially scary actions are **confirmed interactively**, unless you pass `--all`.
-
----
+## Features
+- Disk usage snapshot before and after cleanup
+- APT cache cleanup and autoremove
+- Systemd journal trim with configurable target size
+- Disabled Snap revision removal
+- User cache wipe for the current user
+- Quick size breakdown for /var, /usr, and /home
+- Interactive confirmations; `--all` to auto-confirm, `--dry-run` to only print commands
 
 ## Requirements
+- Debian/Ubuntu or another APT-based distribution
+- bash
+- sudo for privileged steps
+- systemd/journalctl for journal trimming (optional)
+- snap for Snap cleanup (optional)
 
-- Debian/Ubuntu or similar (APT-based).
-- `bash`
-- Optional but recommended:
-  - `sudo`
-  - `systemd` / `journalctl`
-  - `snap` (if you want Snap cleanup)
-
-The script gracefully skips features that aren’t available (e.g. no `snap` → no Snap cleanup).
-
----
-
-## Installation
-
+## Quick start
 ```bash
-git clone https://github.com/<your-username>/linux-cleanup.git
-cd linux-cleanup
+git clone https://github.com/<your-username>/linux-junk-cleaner.git
+cd linux-junk-cleaner
 chmod +x linux-cleanup.sh
+./linux-cleanup.sh --help
+```
+
+## Usage examples
+```bash
+./linux-cleanup.sh                 # interactive walkthrough
+./linux-cleanup.sh --all           # run every step without prompts
+./linux-cleanup.sh --dry-run       # show commands without executing
+./linux-cleanup.sh --dry-run --journal-size 100M --no-snap  # custom run
+```
+
+## What each step does
+- Disk usage: `df -h /`
+- APT: `apt clean` and `apt autoremove --purge -y`
+- Journal: `journalctl --vacuum-size=<target>`
+- Snap: remove disabled revisions only
+- User cache: delete contents of `~/.cache` for the current user
+- Breakdown: `du -h --max-depth=1 /var /usr /home`
+
+## Project layout
+- `linux-cleanup.sh` — main entrypoint that wires steps together
+- `src/style.sh` — colors and log helpers
+- `src/helpers.sh` — command execution, confirmation, sudo guard
+- `src/options.sh` — CLI options and usage text
+- `src/steps/` — individual cleanup steps (apt, journal, snap, user cache, disk usage)
+
+## Notes
+- The script skips features that are unavailable on the host (for example, no snap binary means Snap cleanup is skipped).
+- Privileged steps rely on sudo when not run as root; aborts early if sudo is unavailable.
+- `--all` runs everything non-interactively. `--dry-run` prints commands without touching the system.
+- Want another step? Add a new file under `src/steps/` and source it from `linux-cleanup.sh`.
