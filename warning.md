@@ -1,6 +1,6 @@
 # Gentle Warning
 
-This tool changes system state (cleans caches, trims logs, removes old packages/snaps). It is designed to be cautious and interactive, but you should:
+This tool changes system state (cleans caches, trims logs, removes old packages/snaps). It is designed to be cautious and interactive—call it 99% safe—but Linux has infinite edge cases, so assume a 1% risk and stay mindful:
 
 - Run `--dry-run` first to see commands before they execute.
 - Review prompts; use `--all` only when you are comfortable running every step.
