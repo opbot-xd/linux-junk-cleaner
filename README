@@ -20,10 +20,10 @@ You get a report before and after showing how much space you freed up.
 
 ## Quick start
 ```bash
-git clone https://github.com/<your-username>/linux-junk-cleaner.git
+git clone https://github.com/opbot-xd/linux-junk-cleaner.git
 cd linux-junk-cleaner
 chmod +x linux-cleanup.sh
-./linux-cleanup.sh --help
+./linux-cleanup.sh --dry-run
 ```
 
 ## How to Use
