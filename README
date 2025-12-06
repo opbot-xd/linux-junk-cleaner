@@ -1,0 +1,51 @@
+# linux-cleanup.sh 🧹
+
+Opinionated, human-friendly disk cleanup script for Debian/Ubuntu-like systems.
+
+It wraps a handful of common housekeeping commands into one colorful, interactive script so you can **reclaim disk space** without copy-pasting long incantations every time.
+
+> ⚠️ **Disclaimer**  
+> This script is provided **as-is**. Read it, understand it, and use at your own risk.
+
+---
+
+## What it does
+
+By default, `linux-cleanup.sh` can:
+
+1. **Show disk usage for `/`** (before & after).
+2. **Clean APT stuff**
+   - `apt clean` – clear downloaded `.deb` package cache.
+   - `apt autoremove --purge` – remove unused packages and their configs.
+3. **Trim systemd journal logs**
+   - `journalctl --vacuum-size=200M` (configurable).
+4. **Remove old Snap revisions**
+   - Only **disabled** revisions, leaving current ones alone.
+5. **Clean your user cache**
+   - Deletes contents of `~/.cache` (for the current user).
+6. **Show quick breakdown of heavy dirs**
+   - `du -h --max-depth=1 /var /usr /home`
+
+All potentially scary actions are **confirmed interactively**, unless you pass `--all`.
+
+---
+
+## Requirements
+
+- Debian/Ubuntu or similar (APT-based).
+- `bash`
+- Optional but recommended:
+  - `sudo`
+  - `systemd` / `journalctl`
+  - `snap` (if you want Snap cleanup)
+
+The script gracefully skips features that aren’t available (e.g. no `snap` → no Snap cleanup).
+
+---
+
+## Installation
+
+```bash
+git clone https://github.com/<your-username>/linux-cleanup.git
+cd linux-cleanup
+chmod +x linux-cleanup.sh
