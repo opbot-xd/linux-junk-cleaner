@@ -1,27 +1,22 @@
 # Linux Junk Cleaner
 
-Lightweight, modular Bash helper to reclaim disk space on Debian/Ubuntu systems.
+Clean up unnecessary files and free up disk space on Linux (Ubuntu/Debian).
 
-> Friendly heads-up: This script makes system changes. Review steps, keep backups, and prefer `--dry-run` before you trust it on important machines.
+> **Before you start:** This script removes files. Always review what it will do first using `--dry-run`, and keep backups just in case.
 
-## Features
-- Disk usage snapshot before and after cleanup
-- APT cache cleanup and autoremove
-- Systemd journal trim with configurable target size
-- Disabled Snap revision removal
-- User cache wipe for the current user
-- Thumbnail cache cleanup
-- User trash emptying
-- Optional pip and npm cache cleanup
-- Quick size breakdown for /var, /usr, and /home
-- Interactive confirmations; `--all` to auto-confirm, `--dry-run` to only print commands
+## What It Cleans
+- **Installer cache** – old packages you don't need anymore
+- **System logs** – takes up space over time
+- **Temporary caches** – browser cache, thumbnails, app temp files
+- **Unused apps** – old versions from Snap
+- **Your trash bin** – permanently empties it
+- **Developer caches** – pip and npm if you code
 
-## Requirements
-- Debian/Ubuntu or another APT-based distribution
-- bash
-- sudo for privileged steps
-- systemd/journalctl for journal trimming (optional)
-- snap for Snap cleanup (optional)
+You get a report before and after showing how much space you freed up.
+
+## What You Need
+- Ubuntu, Debian, or similar Linux (APT-based)
+- sudo access (to remove system stuff)
 
 ## Quick start
 ```bash
@@ -31,38 +26,40 @@ chmod +x linux-cleanup.sh
 ./linux-cleanup.sh --help
 ```
 
-See `USAGE.md` for detailed flags and flows, `CONTRIBUTING.md` for how to help, and `warning.md` for risk notes.
+## How to Use
 
-## Usage examples
+**First time? Start here:**
 ```bash
-./linux-cleanup.sh                 # interactive walkthrough
-./linux-cleanup.sh --all           # run every step without prompts
-./linux-cleanup.sh --dry-run       # show commands without executing
-./linux-cleanup.sh --dry-run --journal-size 100M --no-snap  # custom run
+./linux-cleanup.sh --dry-run    # See what it will clean, don't actually do it
 ```
 
-## What each step does
-- Disk usage: `df -h /`
-- APT: `apt clean` and `apt autoremove --purge -y`
-- Journal: `journalctl --vacuum-size=<target>`
-- Snap: remove disabled revisions only
-- User cache: delete contents of `~/.cache` for the current user
-- Thumbnails: delete contents of `~/.cache/thumbnails`
-- Trash: empty `~/.local/share/Trash/files` (**permanent delete of items in trash**)
-- Pip cache: delete contents of `~/.cache/pip`
-- npm cache: run `npm cache clean --force` when npm is available
-- Breakdown: `du -h --max-depth=1 /var /usr /home`
+**Ready to clean?**
+```bash
+./linux-cleanup.sh              # Interactive: review each step and confirm
+```
 
-## Project layout
-- `linux-cleanup.sh` — main entrypoint that wires steps together
-- `src/style.sh` — colors and log helpers
-- `src/helpers.sh` — command execution, confirmation, sudo guard
-- `src/options.sh` — CLI options and usage text
-- `src/steps/` — individual cleanup steps (apt, journal, snap, user cache, thumbnails, trash, pip cache, npm cache, disk usage)
+**Just do it all (if you trust me):**
+```bash
+./linux-cleanup.sh --all        # Run everything automatically
+```
 
-## Notes
-- The script skips features that are unavailable on the host (for example, no snap binary means Snap cleanup is skipped).
-- Privileged steps rely on sudo when not run as root; aborts early if sudo is unavailable.
-- `--all` runs everything non-interactively. `--dry-run` prints commands without touching the system.
-- Want another step? Add a new file under `src/steps/` and source it from `linux-cleanup.sh`.
-- Licensed under MIT (see `LICENSE`).
+**Skip something you don't want cleaned:**
+```bash
+./linux-cleanup.sh --no-trash --no-snap    # Skip trash and Snap cleanup
+```
+
+## What Gets Cleaned (In Detail)
+- **Installer cache** – leftover `.deb` files
+- **Unused packages** – stuff you installed but don't use anymore
+- **System logs** – keep the recent ones, trim the old ones
+- **Old app versions** – remove disabled Snap revisions
+- **Your cache** – browser cache, app temp files, thumbnails
+- **Your trash** – permanently empties it ⚠️
+- **Developer caches** – pip (Python) and npm (Node.js) if installed
+
+## Questions?
+- See `USAGE.md` for all the flags and options
+- Check `warning.md` if you're worried about safety
+- Want to add a new cleanup step? See `CONTRIBUTING.md`
+
+Licensed under MIT (free to use and modify).

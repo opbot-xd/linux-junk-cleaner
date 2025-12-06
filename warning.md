@@ -1,10 +1,11 @@
-# Gentle Warning
+# Is It Safe?
 
-This tool changes system state (cleans caches, trims logs, removes old packages/snaps). It is designed to be cautious and interactive—call it 99% safe—but Linux has infinite edge cases, so assume a 1% risk and stay mindful:
+Yes, mostly. This script removes cache and junk, which is safe. But it's worth being careful.
 
-- Run `--dry-run` first to see commands before they execute.
-- Review prompts; use `--all` only when you are comfortable running every step.
-- Understand that skipping sudo/root will limit some steps.
-- Trash cleanup empties your trash permanently; keep anything you need out of there first.
+**Before you run it:**
+- Use `--dry-run` first to see what it will clean
+- Don't use `--all` unless you understand what each step does
+- Back up anything important (just in case)
+- Remember: **trash cleanup is permanent** – don't put stuff you need in the trash
 
-If a feature is unavailable (no `snap`, no `journalctl`), that step is skipped automatically.
+The script skips things that aren't installed on your system (like Snap or npm), so it's pretty safe.

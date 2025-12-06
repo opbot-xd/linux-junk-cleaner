@@ -1,46 +1,39 @@
-# Usage Guide
+# How to Use It
 
-Detailed usage for `linux-cleanup.sh`.
-
-## Invocation
+Basic command:
 ```bash
 ./linux-cleanup.sh [options]
 ```
 
-## Common flows
-- Interactive default: `./linux-cleanup.sh`
-- Run everything without prompts: `./linux-cleanup.sh --all`
-- Dry-run (print commands only): `./linux-cleanup.sh --dry-run`
-- Tune journal size and skip snap: `./linux-cleanup.sh --journal-size 100M --no-snap`
-- Skip user cache: `./linux-cleanup.sh --no-cache`
-- Skip user junk (trash + thumbnails): `./linux-cleanup.sh --no-trash --no-thumbnails`
+## Common Ways to Run It
+- **Just start:** `./linux-cleanup.sh` – asks before removing anything
+- **Preview first:** `./linux-cleanup.sh --dry-run` – shows what it will clean without actually doing it
+- **Do it all:** `./linux-cleanup.sh --all` – removes everything without asking
+- **Skip some stuff:** `./linux-cleanup.sh --no-trash --no-npm-cache` – skip trash and npm
 
-## Options
-- `--all` — run all cleanup steps non-interactively
-- `--dry-run` — print commands instead of executing
-- `--journal-size <N>` — target size for systemd journal (default `200M`, e.g., `100M`, `1G`)
-- `--no-snap` — skip Snap cleanup
-- `--no-cache` — skip `~/.cache` cleanup
-- `--no-thumbnails` — skip thumbnail cache cleanup
-- `--no-trash` — skip user trash cleanup
-- `--no-pip-cache` — skip pip cache cleanup
-- `--no-npm-cache` — skip npm cache cleanup
-- `-h | --help` — show help text
+## Flags You Can Use
+- `--all` – remove everything without asking
+- `--dry-run` – just show what would be cleaned
+- `--no-snap` – skip Snap app cleanup
+- `--no-cache` – skip general cache cleanup
+- `--no-thumbnails` – skip picture thumbnails
+- `--no-trash` – skip trash emptying
+- `--no-pip-cache` – skip Python cache
+- `--no-npm-cache` – skip Node.js cache
+- `--help` – show all options
 
-## What each step does
-- Disk usage snapshot: `df -h /`
-- APT cleanup: `apt clean` then `apt autoremove --purge -y`
-- Journal trim: `journalctl --vacuum-size=<target>` if available
-- Snap cleanup: remove disabled revisions only
-- User cache: delete contents of `~/.cache` for the current user
-- Thumbnails: delete contents of `~/.cache/thumbnails`
-- Trash: empty `~/.local/share/Trash/files` (**permanent delete of items in trash**)
-- Pip cache: delete contents of `~/.cache/pip`
-- npm cache: run `npm cache clean --force` when npm is available
-- Size breakdown: `du -h --max-depth=1 /var /usr /home`
+## What It Actually Cleans
+- **Installer cache** – temporary package files from installs
+- **Unused packages** – packages marked for removal
+- **System logs** – old log files (keeps recent ones)
+- **Old app versions** – from Snap (if you use it)
+- **Browser/app cache** – thumbnails and temp files
+- **Trash** – emptied permanently
+- **Python & Node.js cache** – if you code
+- **Disk report** – shows space before and after
 
-## Safety tips
-- Prefer `--dry-run` first to see what would happen.
-- Keep backups of important data.
-- Run under sudo-capable user (or root) when you want privileged steps.
-- On minimal systems without `snap` or `journalctl`, those steps are skipped automatically.
+## Stay Safe
+- **Always test first:** use `--dry-run` before running for real
+- **Backup important stuff:** just in case
+- **Use `--all` only when ready:** don't use it if you're unsure
+- **Missing features are skipped:** if you don't have npm or Snap, those steps are skipped automatically
