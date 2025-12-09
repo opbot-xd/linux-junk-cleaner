@@ -20,6 +20,7 @@ Basic command:
 - `--no-trash` – skip trash emptying
 - `--no-pip-cache` – skip Python cache
 - `--no-npm-cache` – skip Node.js cache
+- `--no-docker` – skip Docker cleanup
 - `--help` – show all options
 
 ## What It Actually Cleans
@@ -30,6 +31,7 @@ Basic command:
 - **Browser/app cache** – thumbnails and temp files
 - **Trash** – emptied permanently
 - **Python & Node.js cache** – if you code
+- **Docker junk** – unused containers, images, volumes
 - **Disk report** – shows space before and after
 
 ## Stay Safe

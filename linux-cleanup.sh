@@ -15,6 +15,7 @@ source "${SCRIPT_DIR}/src/steps/thumbnails.sh"
 source "${SCRIPT_DIR}/src/steps/trash.sh"
 source "${SCRIPT_DIR}/src/steps/pip_cache.sh"
 source "${SCRIPT_DIR}/src/steps/npm_cache.sh"
+source "${SCRIPT_DIR}/src/steps/docker.sh"
 
 DRY_RUN=0
 RUN_ALL=0
@@ -25,6 +26,7 @@ SKIP_THUMBNAILS=0
 SKIP_TRASH=0
 SKIP_PIP_CACHE=0
 SKIP_NPM_CACHE=0
+SKIP_DOCKER=0
 
 main() {
   log "${BOLD}Linux Cleanup Wizard${RESET}"
@@ -60,6 +62,9 @@ main() {
   echo
 
   step_clean_npm_cache
+  echo
+
+  step_clean_docker
   echo
 
   show_disk_usage "/"

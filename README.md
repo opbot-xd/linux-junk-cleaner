@@ -11,6 +11,7 @@ Clean up unnecessary files and free up disk space on Linux (Ubuntu/Debian).
 - **Unused apps** – old versions from Snap
 - **Your trash bin** – permanently empties it
 - **Developer caches** – pip and npm if you code
+- **Docker junk** – unused containers, images, volumes
 
 You get a report before and after showing how much space you freed up.
 
@@ -56,6 +57,7 @@ chmod +x linux-cleanup.sh
 - **Your cache** – browser cache, app temp files, thumbnails
 - **Your trash** – permanently empties it ⚠️
 - **Developer caches** – pip (Python) and npm (Node.js) if installed
+- **Docker junk** – unused containers, images, volumes, and networks
 
 ## Questions?
 - See `USAGE.md` for all the flags and options

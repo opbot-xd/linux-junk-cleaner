@@ -18,6 +18,7 @@ ${BOLD}Options:${RESET}
   --no-trash        Skip user trash cleanup
   --no-pip-cache    Skip pip cache cleanup
   --no-npm-cache    Skip npm cache cleanup
+  --no-docker       Skip Docker cleanup
   --help            Show this help message
 
 EOF
@@ -60,6 +61,10 @@ parse_args() {
         ;;
       --no-npm-cache)
         SKIP_NPM_CACHE=1
+        shift
+        ;;
+      --no-docker)
+        SKIP_DOCKER=1
         shift
         ;;
       -h|--help)
